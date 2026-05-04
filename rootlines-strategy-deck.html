@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rootlines — Internal Vision & Strategy Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5EFE4;
+    --warm-white: #FAF7F2;
+    --ink: #1A1510;
+    --rust: #B85C38;
+    --amber: #D4852A;
+    --sage: #5A7A6A;
+    --blush: #E8C5B0;
+    --deep: #2C1F14;
+    --muted: #7A6E64;
+    --border: rgba(26,21,16,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(245,239,228,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--rust); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--rust); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 70vw;
+    height: 70vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,92,56,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s ease forwards;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    line-height: 0.95;
+    font-weight: 900;
+    color: var(--ink);
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s ease forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .hero-sub {
+    margin-top: 2.5rem;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    max-width: 560px;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.9s 0.6s ease forwards;
+  }
+
+  .hero-meta {
+    margin-top: 3rem;
+    display: flex;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.8s ease forwards;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .meta-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 3rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--muted);
+    animation: scrollLine 2s infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { width: 40px; opacity: 1; }
+    50% { width: 60px; opacity: 0.5; }
+  }
+
+  /* TOC */
+  .toc-section {
+    background: var(--deep);
+    color: var(--cream);
+    padding: 6rem 3rem;
+  }
+
+  .toc-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .toc-header {
+    display: flex;
+    align-items: baseline;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(245,239,228,0.15);
+    padding-bottom: 1.5rem;
+  }
+
+  .toc-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--cream);
+  }
+
+  .toc-header span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,239,228,0.4);
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .toc-item {
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(245,239,228,0.1);
+    display: flex;
+    gap: 1.2rem;
+    align-items: baseline;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .toc-item:hover .toc-item-title { color: var(--amber); }
+
+  .toc-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(245,239,228,0.3);
+    min-width: 24px;
+  }
+
+  .toc-item-title {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(245,239,228,0.75);
+    transition: color 0.2s;
+    line-height: 1.4;
+  }
+
+  /* SLIDES */
+  .slide {
+    padding: 7rem 3rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .slide-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.8rem;
+  }
+
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 3rem;
+    max-width: 800px;
+  }
+
+  .slide-title em { font-style: italic; color: var(--rust); }
+
+  .slide-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .slide-body.single { grid-template-columns: 1fr; max-width: 720px; }
+  .slide-body.wide { grid-template-columns: 1.4fr 1fr; }
+  .slide-body.three { grid-template-columns: 1fr 1fr 1fr; gap: 2.5rem; }
+
+  .prose {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #3D342A;
+  }
+
+  .prose p + p { margin-top: 1.2rem; }
+
+  .prose strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--rust);
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: var(--ink);
+  }
+
+  .card p {
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  .insight-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .insight-list li {
+    padding: 1.2rem 1.5rem;
+    border-left: 3px solid var(--rust);
+    background: var(--warm-white);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #3D342A;
+  }
+
+  .insight-list li strong {
+    display: block;
+    font-size: 0.78rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+
+  .big-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    line-height: 1.45;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink);
+    border-left: 4px solid var(--amber);
+    padding-left: 2rem;
+    margin: 2rem 0;
+  }
+
+  .hypothesis-item {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--warm-white);
+  }
+
+  .hyp-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    margin-bottom: 0.6rem;
+  }
+
+  .hyp-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* Development framework */
+  .dev-stage {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .dev-stage-header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .dev-age {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .dev-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(245,239,228,0.5);
+  }
+
+  .dev-stage-body {
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .dev-item { }
+
+  .dev-item-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rust);
+    margin-bottom: 0.35rem;
+  }
+
+  .dev-item-text {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #3D342A;
+  }
+
+  /* Architecture */
+  .arch-layer {
+    padding: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    position: relative;
+    background: var(--warm-white);
+  }
+
+  .arch-layer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 4px;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .arch-layer.l1::before { background: var(--rust); }
+  .arch-layer.l2::before { background: var(--amber); }
+  .arch-layer.l3::before { background: var(--sage); }
+
+  .arch-layer h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+  }
+
+  .arch-layer .arch-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .arch-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .arch-points li {
+    font-size: 0.88rem;
+    color: #3D342A;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .arch-points li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+
+  /* Journey */
+  .journey-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .journey-steps::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--rust), var(--sage));
+  }
+
+  .journey-step {
+    display: flex;
+    gap: 2rem;
+    padding: 1.5rem 0;
+  }
+
+  .journey-dot {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 2px solid var(--rust);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--rust);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .journey-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+
+  .journey-content p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .journey-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .tag-magic { background: rgba(212,133,42,0.15); color: var(--amber); }
+  .tag-risk { background: rgba(184,92,56,0.12); color: var(--rust); }
+  .tag-neutral { background: rgba(90,122,106,0.12); color: var(--sage); }
+
+  /* Value */
+  .value-group {
+    padding: 2rem;
+    border-radius: 4px;
+  }
+
+  .vg-child { background: #FFF8F0; border: 1px solid rgba(212,133,42,0.2); }
+  .vg-parent { background: #F5F0FA; border: 1px solid rgba(90,122,106,0.2); }
+  .vg-grand { background: #F5F0EC; border: 1px solid rgba(184,92,56,0.2); }
+
+  .vg-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+
+  .vg-role {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+
+  .vg-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .vg-items li {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #3D342A;
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .vg-items li::before {
+    content: '◆';
+    font-size: 0.4rem;
+    color: var(--amber);
+    margin-top: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  /* Risk */
+  .risk-item {
+    padding: 1.5rem;
+    border: 1px solid rgba(184,92,56,0.25);
+    border-left: 4px solid var(--rust);
+    border-radius: 0 4px 4px 0;
+    background: rgba(184,92,56,0.04);
+  }
+
+  .risk-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .risk-item p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* Principle */
+  .principle {
+    padding: 1.8rem;
+    border: 1px solid var(--border);
+    background: var(--warm-white);
+    border-radius: 4px;
+  }
+
+  .principle-versus {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .p-do {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .p-not {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+
+  .p-arrow {
+    color: var(--rust);
+    font-size: 0.8rem;
+  }
+
+  .principle p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* Mission */
+  .mission-box {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 3.5rem 4rem;
+    border-radius: 4px;
+    text-align: center;
+  }
+
+  .mission-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    line-height: 1.5;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .mission-box .mission-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--amber);
+    margin-top: 1.5rem;
+    font-style: normal;
+    font-size: 0.7rem;
+  }
+
+  /* Open Qs */
+  .open-q {
+    padding: 1.5rem;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    gap: 1.2rem;
+  }
+
+  .q-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: rgba(184,92,56,0.2);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+  }
+
+  .q-content h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+  }
+
+  .q-content p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* Business model */
+  .bm-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .bm-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .bm-table td {
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #3D342A;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .bm-table tr:last-child td { border-bottom: none; }
+
+  /* Footer */
+  footer {
+    background: var(--deep);
+    color: rgba(245,239,228,0.5);
+    padding: 4rem 3rem;
+    text-align: center;
+  }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  footer .footer-mono {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2rem;
+    color: rgba(245,239,228,0.3);
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Divider */
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: var(--rust);
+    margin: 0 0 3rem 0;
+  }
+
+  .tag-strip {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .slide { padding: 4rem 1.5rem; }
+    .slide-body, .slide-body.wide, .slide-body.three { grid-template-columns: 1fr; gap: 2rem; }
+    .toc-grid { grid-template-columns: 1fr 1fr; }
+    .dev-stage-body { grid-template-columns: 1fr; }
+    .mission-box { padding: 2.5rem 2rem; }
+    .toc-section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Root<span>lines</span></div>
+  <ul class="nav-links">
+    <li><a href="#founding">Founding</a></li>
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="#product">Product</a></li>
+    <li><a href="#strategy">Strategy</a></li>
+    <li><a href="#risks">Risks</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Internal Founders' Document — Confidential</div>
+  <h1 class="hero-title">The <em>Identity</em><br>Infrastructure<br>for Childhood</h1>
+  <p class="hero-sub">A company bible for building age-progressive personalized storytelling that turns family histories into the bedrock of a child's sense of self.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item">
+      <span class="meta-label">Category</span>
+      <span class="meta-val">Identity Formation</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="meta-label">Target Age</span>
+      <span class="meta-val">0 – 12 Years</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="meta-label">Model</span>
+      <span class="meta-val">Subscription + Physical</span>
+    </div>
+    <div class="hero-meta-item">
+      <span class="meta-label">Slides</span>
+      <span class="meta-val">19 Sections</span>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-line"></span>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- TABLE OF CONTENTS -->
+<section class="toc-section">
+  <div class="toc-inner">
+    <div class="toc-header">
+      <h2>Contents</h2>
+      <span>19 strategic sections</span>
+    </div>
+    <div class="toc-grid">
+      <a class="toc-item" href="#s1"><span class="toc-num">01</span><span class="toc-item-title">Founding Insight</span></a>
+      <a class="toc-item" href="#s2"><span class="toc-num">02</span><span class="toc-item-title">Problem Deconstruction</span></a>
+      <a class="toc-item" href="#s3"><span class="toc-num">03</span><span class="toc-item-title">Core Hypothesis</span></a>
+      <a class="toc-item" href="#s4"><span class="toc-num">04</span><span class="toc-item-title">Vision (10–15 Years)</span></a>
+      <a class="toc-item" href="#s5"><span class="toc-num">05</span><span class="toc-item-title">Mission</span></a>
+      <a class="toc-item" href="#s6"><span class="toc-num">06</span><span class="toc-item-title">Child Development Framework</span></a>
+      <a class="toc-item" href="#s7"><span class="toc-num">07</span><span class="toc-item-title">Product Philosophy</span></a>
+      <a class="toc-item" href="#s8"><span class="toc-num">08</span><span class="toc-item-title">Product System Architecture</span></a>
+      <a class="toc-item" href="#s9"><span class="toc-num">09</span><span class="toc-item-title">Customer Journey</span></a>
+      <a class="toc-item" href="#s10"><span class="toc-num">10</span><span class="toc-item-title">Value Creation</span></a>
+      <a class="toc-item" href="#s11"><span class="toc-num">11</span><span class="toc-item-title">Differentiation</span></a>
+      <a class="toc-item" href="#s12"><span class="toc-num">12</span><span class="toc-item-title">Moats & Defensibility</span></a>
+      <a class="toc-item" href="#s13"><span class="toc-num">13</span><span class="toc-item-title">Risks & Failure Modes</span></a>
+      <a class="toc-item" href="#s14"><span class="toc-num">14</span><span class="toc-item-title">MVP Strategy</span></a>
+      <a class="toc-item" href="#s15"><span class="toc-num">15</span><span class="toc-item-title">Validation Plan</span></a>
+      <a class="toc-item" href="#s16"><span class="toc-num">16</span><span class="toc-item-title">Business Model</span></a>
+      <a class="toc-item" href="#s17"><span class="toc-num">17</span><span class="toc-item-title">Long-Term Expansion</span></a>
+      <a class="toc-item" href="#s18"><span class="toc-num">18</span><span class="toc-item-title">Team Principles</span></a>
+      <a class="toc-item" href="#s19"><span class="toc-num">19</span><span class="toc-item-title">Open Questions</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 1: FOUNDING INSIGHT -->
+<section id="s1" class="slide reveal" id="founding">
+  <div class="slide-number">01 — Founding Insight</div>
+  <h2 class="slide-title">The deep human truth<br>we are building on</h2>
+  <div class="divider"></div>
+  <div class="slide-body wide">
+    <div>
+      <div class="prose">
+        <p>A child's identity doesn't form in a vacuum. It forms in relation to something — a family, a history, a set of stories that answer the question: <strong>"Who are my people, and what does that make me?"</strong></p>
+        <p>For most of human history, this happened passively. Extended families lived together. Grandparents told stories at dinner. Rituals encoded values without anyone naming them. The transmission was structural, not intentional.</p>
+        <p>That structure has collapsed. Nuclear families live across cities. Grandparents are a video call. Dinner is a screen. The stories that once moved between generations like oxygen now need to be deliberately created, captured, and delivered — or they simply don't happen.</p>
+        <p>This is not a nostalgia problem. It is a <strong>developmental infrastructure problem</strong>. Children who lack a clear narrative of where they come from show measurably weaker identity formation, lower emotional resilience, and reduced ability to navigate adversity. The research on this is robust.</p>
+        <p>The timing is acute: modern parents are the first generation acutely aware of developmental psychology, identity politics, and the stakes of intentional parenting — yet they have no tooling to act on it systematically across a child's first 12 years.</p>
+      </div>
+      <div class="big-quote">"Children with a strong 'family narrative' — who know where they come from — show significantly higher resilience and self-esteem. The transmission mechanism is stories."</div>
+    </div>
+    <div>
+      <ul class="insight-list">
+        <li>
+          <strong>The Modern Rupture</strong>
+          Geographic dispersal, digital distraction, and accelerating life pace have severed the informal transmission of family identity. This didn't happen gradually — it happened in one generation.
+        </li>
+        <li>
+          <strong>Awareness Without Infrastructure</strong>
+          Parents today know intergenerational connection matters. They feel the absence. They just have no scalable, beautiful way to act on it. Awareness has outpaced tooling by a decade.
+        </li>
+        <li>
+          <strong>The Identity Deficit Is Real</strong>
+          Rising rates of anxiety, identity confusion, and emotional fragility in children correlate with weakened family narrative structures. This is not correlation — it's mechanism.
+        </li>
+        <li>
+          <strong>Why Now</strong>
+          The generation of parents entering peak parenthood right now (millennials) are the first cohort simultaneously comfortable with digital subscriptions, emotionally literate, and obsessed with developmental intentionality. The window is open.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 2: PROBLEM DECONSTRUCTION -->
+<section id="s2" class="slide reveal">
+  <div class="slide-number">02 — Problem Deconstruction</div>
+  <h2 class="slide-title">What is <em>actually</em><br>broken, and why</h2>
+  <div class="divider"></div>
+  <div class="slide-body three">
+    <div>
+      <div class="card">
+        <div class="card-label">Structural Problems</div>
+        <h3>Systems that no longer exist</h3>
+        <p>Time scarcity in dual-income households. Physical distance from grandparents. No shared rituals that reliably create story moments. Documentation tools (photo albums, journals) that require sustained discipline most people cannot maintain. The infrastructure of transmission has eroded without replacement.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-label">Behavioral Problems</div>
+        <h3>The intent-action gap</h3>
+        <p>Parents deeply want to do this. They intend to sit with their parents and record stories. They intend to write down the funny moment from Tuesday. They don't. Behavioral science is clear: good intentions collapse without environmental design, prompts, friction reduction, and accountability structures. This is a product design problem disguised as a values problem.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-label">Emotional Gaps</div>
+        <h3>Loss of identity continuity</h3>
+        <p>When a grandparent dies, roughly 70% of their lived experience dies with them. Children grow up with biographical gaps — not knowing how grandma fell in love, what grandpa sacrificed, what the family stood for in hard times. These gaps are not sentimental losses. They are identity losses that compound over time.</p>
+      </div>
+    </div>
+  </div>
+  <div style="max-width: 800px; margin-top: 3rem;">
+    <div class="card-label" style="margin-bottom: 1.2rem;">Downstream Effects on Children</div>
+    <ul class="insight-list">
+      <li><strong>Identity Confusion</strong>Children without a clear family narrative struggle to answer "who am I?" coherently — particularly during adolescent identity formation. They anchor to peer groups, media figures, or ideologies by default rather than by rootedness.</li>
+      <li><strong>Emotional Fragility</strong>Research on "narrative identity" (McAdams, Duke Family Narratives) consistently links family story knowledge to better coping mechanisms and emotional regulation. Children who know their family's story of overcoming adversity are measurably more resilient.</li>
+      <li><strong>Weak Intergenerational Bonds</strong>When grandparents are people children visit twice a year rather than characters in an ongoing story, the relationship stays thin. Thinness across generations creates loneliness in both directions — and accelerates elder isolation.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- SLIDE 3: CORE HYPOTHESIS -->
+<section id="s3" class="slide reveal">
+  <div class="slide-number">03 — Core Hypothesis</div>
+  <h2 class="slide-title">The non-obvious truths<br>this must <em>prove</em></h2>
+  <div class="divider"></div>
+  <div class="prose single" style="max-width: 680px; margin-bottom: 2.5rem;">
+    <p>These are not assumptions we hold loosely. They are the load-bearing beliefs of the entire model. If any of them are false, our strategy must change. Each one is testable. We should design early experiments specifically to confirm or disprove them.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 1000px;">
+    <div class="hypothesis-item">
+      <div class="hyp-label">Hypothesis 01 — Parent Investment Logic</div>
+      <div class="hyp-text">Parents will pay consistently for identity-building, not just skill-building. They already pay for music lessons, tutors, and enrichment — the framing of "identity infrastructure" unlocks a different mental category of investment that is stickier and more emotionally justified.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Hypothesis 02 — Personalization Engagement</div>
+      <div class="hyp-text">Children engage meaningfully more deeply with narratives that are about them and their family than with generic content, even beautifully produced generic content. The personalization is not a feature — it is the product's fundamental mechanism.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Hypothesis 03 — Grandparent Activation</div>
+      <div class="hyp-text">Grandparents, when given a simple, structured prompt system, will eagerly contribute stories. The bottleneck is not their willingness — it is the absence of a mechanism. Giving them a job they can do from anywhere transforms them from peripheral to central.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Hypothesis 04 — Ritual Stickiness</div>
+      <div class="hyp-text">A physical monthly kit, arriving on a predictable cadence, will achieve far higher engagement than a digital-only experience because it creates a ritual moment — something to look forward to, hold, and return to. Physicality signals permanence in a way apps cannot.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Hypothesis 05 — Long Arc Retention</div>
+      <div class="hyp-text">Families who start in the 0–2 window will not churn as the child grows — because the accumulated archive becomes increasingly valuable over time. Switching costs are not technical; they are emotional and archival. You cannot take your story with you.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Hypothesis 06 — Age-Progression Value</div>
+      <div class="hyp-text">A product that grows with the child — recalibrating content, format, and complexity as cognitive stages shift — is far more valuable than a static product. Parents will recognize and pay for this longitudinal intelligence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 4: VISION -->
+<section id="s4" class="slide reveal" id="vision">
+  <div class="slide-number">04 — Vision (10–15 Years)</div>
+  <h2 class="slide-title">What the world looks like<br>if we <em>succeed</em></h2>
+  <div class="divider"></div>
+  <div class="slide-body">
+    <div>
+      <div class="prose">
+        <p>In 2038, a 14-year-old whose parents started using Rootlines at her birth pulls up her family archive before writing her college application essay. She doesn't start from scratch. She starts from 14 years of organized family memory — her great-grandmother's immigration story, her father's values letter written when she was born, the audio recording of her grandfather explaining what he learned from losing a business and starting again.</p>
+        <p>Her parents don't feel like they "did enough." They know they did. Because Rootlines structured the doing — turning their good intentions into a sustained, compounding practice that they barely noticed in the moment.</p>
+        <p>Her grandparents, both still alive but less mobile, feel present in her life in a way that surprises everyone. They're characters in her story, not distant relatives on a holiday call.</p>
+      </div>
+      <div class="big-quote">"The family that uses Rootlines doesn't just feel more connected. They have evidence of their connection — an archive, a living document, a narrative spine."</div>
+    </div>
+    <div>
+      <ul class="insight-list">
+        <li><strong>Behavioral Shift</strong>Intentional story capture becomes a normalized parenting practice — like pediatric checkups — rather than a nice-to-have. Families with young children schedule "story sessions" the way they schedule family dinners.</li>
+        <li><strong>Category Creation</strong>Rootlines has defined a new product category: Family Identity Infrastructure. It is not compared to subscription boxes. It is compared to long-term investments in a child's emotional and psychological development.</li>
+        <li><strong>Cultural Artifact</strong>The physical kits produced over 12 years become heirlooms. The archive becomes the most valuable digital asset a family owns. It is passed down, not deleted.</li>
+        <li><strong>Platform Scale</strong>Rootlines manages the most detailed, emotionally rich family memory graph in existence. It powers schools, therapists, and community organizations building identity curricula. The B2B layer becomes significant.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 5: MISSION -->
+<section id="s5" class="slide reveal">
+  <div class="slide-number">05 — Mission</div>
+  <h2 class="slide-title">What guides every<br>product decision</h2>
+  <div class="divider"></div>
+  <div class="mission-box">
+    <p>"To give every child a clear, living narrative of where they come from — so they know who they are, what they stand for, and whose story they are continuing."</p>
+    <p class="mission-sub">Not a tagline. A decision filter. When we debate a product feature, this is the test it must pass.</p>
+  </div>
+  <div style="margin-top: 2.5rem; max-width: 700px;">
+    <div class="prose">
+      <p>This mission excludes as much as it includes. It tells us we are not in the entertainment business — we are in the identity business. It tells us that engagement metrics matter less than depth metrics. It tells us that a child who never opens a kit but whose parent captured 40 voice memories of their grandparents has still been served by our mission.</p>
+      <p>The mission also sets the ethical frame: we are handling something irreplaceable. Family stories are not content. They are not data points. If we treat them as such, we will destroy the thing we are trying to build.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 6: CHILD DEVELOPMENT -->
+<section id="s6" class="slide reveal">
+  <div class="slide-number">06 — Child Development Framework</div>
+  <h2 class="slide-title">The cognitive and emotional<br>map we build <em>against</em></h2>
+  <div class="divider"></div>
+  <div class="prose single" style="max-width: 680px; margin-bottom: 2.5rem;">
+    <p>Every product decision — format, complexity, interactivity, length — must be grounded in where a child actually is developmentally, not where we assume they are. This framework is not decorative. It is operational.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+    <div class="dev-stage reveal">
+      <div class="dev-stage-header">
+        <div>
+          <div class="dev-age">0 – 2</div>
+          <div class="dev-label">The Sensory & Attachment Stage</div>
+        </div>
+      </div>
+      <div class="dev-stage-body">
+        <div class="dev-item"><div class="dev-item-label">Cognitive Needs</div><div class="dev-item-text">Sensory stimulation, pattern recognition, repetition. The brain is wiring itself through consistent, predictable experiences. Complexity is not just unnecessary — it is counterproductive.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Emotional Needs</div><div class="dev-item-text">Attachment security above all else. The quality of primary bonds at this stage predicts emotional architecture for life. Parents need support, not more demands on their attention.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Identity Formation</div><div class="dev-item-text">Pre-verbal. Identity is entirely relational at this stage — "I am loved, therefore I exist and matter." Our product serves the parents more than the child here.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Role of Storytelling</div><div class="dev-item-text">Voice, rhythm, and sound over narrative complexity. Reading the same book nightly is identity-building because it creates a shared ritual, not because of the content. Product focus: parental voice capture, lullabies, photo books.</div></div>
+      </div>
+    </div>
+    <div class="dev-stage reveal">
+      <div class="dev-stage-header">
+        <div>
+          <div class="dev-age">3 – 5</div>
+          <div class="dev-label">The Magical Thinking & "Why" Stage</div>
+        </div>
+      </div>
+      <div class="dev-stage-body">
+        <div class="dev-item"><div class="dev-item-label">Cognitive Needs</div><div class="dev-item-text">Symbolic thinking emerges. Children start to understand that stories are representations of reality. Characters become real. Cause-and-effect logic begins. Imagination is the primary cognitive mode.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Emotional Needs</div><div class="dev-item-text">Safety and belonging. "Does my family have a story?" is the implicit question being asked. Children this age are categorizing: who is family, who is not, what makes us us.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Identity Formation</div><div class="dev-item-text">First emergence of self-concept. "I am a [family name]. My grandma is from [place]. We do [ritual] together." These sentences, when repeated, become foundational identity structures.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Role of Storytelling</div><div class="dev-item-text">Narrative is now primary. Short, character-driven stories about real family members — told repeatedly — begin to wire in identity. Product focus: illustrated storybooks featuring real family photos, simple activity kits, audio stories in grandparent voices.</div></div>
+      </div>
+    </div>
+    <div class="dev-stage reveal">
+      <div class="dev-stage-header">
+        <div>
+          <div class="dev-age">6 – 8</div>
+          <div class="dev-label">The Reasoning & Social Comparison Stage</div>
+        </div>
+      </div>
+      <div class="dev-stage-body">
+        <div class="dev-item"><div class="dev-item-label">Cognitive Needs</div><div class="dev-item-text">Logical reasoning, cause and effect, interest in "how things work." Children begin to evaluate stories for coherence — they notice inconsistencies and ask hard questions. They can hold complexity for the first time.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Emotional Needs</div><div class="dev-item-text">Competence and social belonging. "Am I good at things? Do I belong?" Knowing family histories of overcoming difficulty is developmentally potent at this stage — it provides templates for resilience.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Identity Formation</div><div class="dev-item-text">Active comparison with peers. "Our family does X, their family does Y." Distinctiveness of family identity becomes a source of pride or shame. Our product must make it a source of pride.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Role of Storytelling</div><div class="dev-item-text">Interactive participation. Children want to contribute, not just receive. The best content at this stage involves them as co-creators. Product focus: activity kits where children add to the family archive, illustrated chapter-style family histories, "your turn" prompts.</div></div>
+      </div>
+    </div>
+    <div class="dev-stage reveal">
+      <div class="dev-stage-header">
+        <div>
+          <div class="dev-age">9 – 12</div>
+          <div class="dev-label">The Identity Questioning & Values Stage</div>
+        </div>
+      </div>
+      <div class="dev-stage-body">
+        <div class="dev-item"><div class="dev-item-label">Cognitive Needs</div><div class="dev-item-text">Abstract reasoning, moral philosophy, historical understanding. Children can now engage with complex, ambiguous stories — moral dilemmas, historical injustice, ethical choices under pressure. They want substance, not simplification.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Emotional Needs</div><div class="dev-item-text">Pre-adolescent identity questioning begins. "Who am I separate from my parents?" Having a robust family narrative provides the secure base from which to explore that question safely rather than anxiously.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Identity Formation</div><div class="dev-item-text">Values crystallization. The stories children have absorbed become the implicit values they articulate as their own. "My grandfather believed X" becomes "I believe X." This is the payoff of the entire earlier system.</div></div>
+        <div class="dev-item"><div class="dev-item-label">Role of Storytelling</div><div class="dev-item-text">Depth and dialogue. Full family histories, values letters, documentary-style audio. Children this age want to engage critically, debate, and add their own chapter. Product focus: a "legacy book" of the full archive, peer-sharing features, values-based discussion kits.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 7: PRODUCT PHILOSOPHY -->
+<section id="s7" class="slide reveal" id="product">
+  <div class="slide-number">07 — Product Philosophy</div>
+  <h2 class="slide-title">The principles that constrain<br>every product decision</h2>
+  <div class="divider"></div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="principle">
+      <div class="principle-versus">
+        <span class="p-do">Personalization</span>
+        <span class="p-arrow">›</span>
+        <span class="p-not">Entertainment</span>
+      </div>
+      <p>Entertainment optimizes for engagement. Personalization optimizes for meaning. We are not competing with Disney or Netflix for attention. We are building something that only we can build because it is about this family specifically. Generic content is our enemy because it erodes the core value proposition.</p>
+    </div>
+    <div class="principle">
+      <div class="principle-versus">
+        <span class="p-do">Ritual</span>
+        <span class="p-arrow">›</span>
+        <span class="p-not">Consumption</span>
+      </div>
+      <p>Consumption is passive. Ritual is participatory and repeated. We don't want families to "use" Rootlines like they use Netflix. We want the arrival of a kit to feel like a family event — something anticipated, shared, discussed. The cadence and packaging must signal "this is a ritual object."</p>
+    </div>
+    <div class="principle">
+      <div class="principle-versus">
+        <span class="p-do">Depth</span>
+        <span class="p-arrow">›</span>
+        <span class="p-not">Frequency</span>
+      </div>
+      <p>We could produce weekly micro-content. We should not. One deeply meaningful kit per month — assembled with care, specific to this family's story — is worth infinitely more than 20 generic prompts per week. Depth creates emotional weight. Frequency creates noise. We are not a content platform.</p>
+    </div>
+    <div class="principle">
+      <div class="principle-versus">
+        <span class="p-do">Participation</span>
+        <span class="p-arrow">›</span>
+        <span class="p-not">Passive Use</span>
+      </div>
+      <p>The product gets more valuable the more the family puts in. This is the opposite of most subscription products, where the company does the work. Here, the family's investment of stories, memories, and time compounds into an archive that is irreplaceable. We must design for contribution, not just reception.</p>
+    </div>
+    <div class="principle">
+      <div class="principle-versus">
+        <span class="p-do">Archive Value</span>
+        <span class="p-arrow">›</span>
+        <span class="p-not">Monthly Novelty</span>
+      </div>
+      <p>Most subscription boxes are valuable the month they arrive, then forgotten. Rootlines must be valuable forever — because the archive compounds. Every kit delivered adds to a store of family memory that becomes more precious with time. Novelty is a hook; archive value is the retention mechanism.</p>
+    </div>
+    <div class="principle">
+      <div class="principle-versus">
+        <span class="p-do">Restraint</span>
+        <span class="p-arrow">›</span>
+        <span class="p-not">Feature Abundance</span>
+      </div>
+      <p>The temptation will be to add features: gamification, social sharing, AI chatbots, quiz modes. Each addition risks eroding the focused, intentional experience that makes this meaningful. Restraint is a design philosophy. Every feature must justify its existence against the mission.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 8: ARCHITECTURE -->
+<section id="s8" class="slide reveal">
+  <div class="slide-number">08 — Product System Architecture</div>
+  <h2 class="slide-title">Three layers that must<br>work as one <em>system</em></h2>
+  <div class="divider"></div>
+  <div style="display: flex; flex-direction: column; gap: 2rem;">
+    <div class="arch-layer l1">
+      <div class="arch-sub">Layer 1 — Upstream</div>
+      <h3>Story Capture Engine</h3>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1.2rem; line-height:1.6;">The most technically and behaviorally complex layer. Where families actually generate the raw material we transform. The failure mode of the entire company lives here.</p>
+      <ul class="arch-points">
+        <li><strong>Voice prompts</strong> — structured questions sent to parents and grandparents monthly, designed to elicit specific memory types (origin stories, crisis moments, values stories, relationship memories)</li>
+        <li><strong>Photo/video triggers</strong> — contextual prompts tied to life events (first day of school, birthdays, milestones) with a single-tap response mechanism</li>
+        <li><strong>Grandparent module</strong> — dedicated, ultra-simple interface for older users. WhatsApp-level friction. Voice-first. No typing required.</li>
+        <li><strong>Memory scaffolding</strong> — prompts are sequenced, not random. We build a coherent family biography over time, not a random collection of anecdotes. The system knows what's missing.</li>
+        <li><strong>Recall bias mitigation</strong> — we must acknowledge that memory is reconstructive and selective. Our prompt design should actively seek varied perspectives, difficult stories, and not just highlight reels.</li>
+      </ul>
+    </div>
+    <div class="arch-layer l2">
+      <div class="arch-sub">Layer 2 — Processing</div>
+      <h3>Content Transformation Layer</h3>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1.2rem; line-height:1.6;">Where raw, unstructured family input becomes a beautifully structured, age-appropriate narrative. This is where our editorial and AI capability compounds into defensibility.</p>
+      <ul class="arch-points">
+        <li><strong>Story structuring</strong> — raw voice memos and prompts are organized into narrative arcs: character (family member), context (time/place), conflict (challenge), and meaning (what it showed about this person)</li>
+        <li><strong>Age adaptation engine</strong> — the same underlying story is rendered differently for a 4-year-old vs a 10-year-old. Vocabulary, complexity, length, and frame all shift. This is not summarization — it is genuine age-responsive transformation.</li>
+        <li><strong>Illustration and design</strong> — we have a visual language that makes family stories feel like premium editorial content, not amateur scrapbooks. Illustration style is distinctive and consistent.</li>
+        <li><strong>Editorial curation</strong> — not everything captured should be delivered. Human editors + AI systems decide what is developmentally appropriate, narratively coherent, and emotionally meaningful at each stage.</li>
+      </ul>
+    </div>
+    <div class="arch-layer l3">
+      <div class="arch-sub">Layer 3 — Delivery</div>
+      <h3>Delivery Layer</h3>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1.2rem; line-height:1.6;">The layer the child experiences directly. Physical and digital, designed to create ritual moments and lasting artifacts.</p>
+      <ul class="arch-points">
+        <li><strong>Monthly physical kit</strong> — a curated box containing: a story book featuring real family content, an activity card set, one "artifact" (printed photo, keepsake, values card), and a prompt for the family to add to the archive</li>
+        <li><strong>Digital companion</strong> — a parent-controlled app with the full story archive, audio recordings, and an "explore" mode for the child. Not a feed. Not a stream. A library.</li>
+        <li><strong>Milestone deliveries</strong> — special editions at ages 5, 8, and 12 that compile everything gathered so far into a "chapter book" of their family story. These are the moments that generate word-of-mouth.</li>
+        <li><strong>Grandparent-direct delivery</strong> — option for grandparents to receive their own version of each kit, maintaining their connection to the project and their role in the family narrative</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 9: CUSTOMER JOURNEY -->
+<section id="s9" class="slide reveal">
+  <div class="slide-number">09 — Customer Journey</div>
+  <h2 class="slide-title">The emotional arc<br>of every family we serve</h2>
+  <div class="divider"></div>
+  <div class="slide-body">
+    <div class="journey-steps">
+      <div class="journey-step">
+        <div class="journey-dot">01</div>
+        <div class="journey-content">
+          <h4>Discovery</h4>
+          <p>Parent encounters us through a friend's Instagram story featuring a child reading their family book, a gift received at a baby shower, or editorial content about intentional parenting. Emotional state: curious, resonant, slightly wistful ("I wish I had this").</p>
+          <span class="journey-tag tag-magic">✦ Magic: The visual of a child holding their own story</span>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">02</div>
+        <div class="journey-content">
+          <h4>Onboarding</h4>
+          <p>A setup experience that immediately asks meaningful questions: "Tell us one thing you want your child to know about your family." This creates emotional investment before a dollar is spent. Emotional state: reflective, engaged, slightly overwhelmed. Drop-off risk is highest here — onboarding must feel like a gift to themselves, not homework.</p>
+          <span class="journey-tag tag-risk">⚠ Risk: Questionnaire fatigue kills conversion</span>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">03</div>
+        <div class="journey-content">
+          <h4>Story Capture Phase</h4>
+          <p>First prompts sent to parents and grandparents. This is the highest behavioral friction point of the entire journey. The system must make contribution feel like a privilege, not a task. Emotional state: motivated but busy. Our design must work with a 3-minute window, not a 30-minute one.</p>
+          <span class="journey-tag tag-risk">⚠ Risk: Grandparents don't engage, story library stays thin</span>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">04</div>
+        <div class="journey-content">
+          <h4>First Delivery</h4>
+          <p>The moment of maximum potential magic. A physical box arrives containing a story that is about this specific family — with their names, their photos, their words. If this moment delivers, retention becomes almost guaranteed. Emotional state: delight, surprise, pride. "We did this."</p>
+          <span class="journey-tag tag-magic">✦ Magic: Child sees themselves as the protagonist of a real book</span>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">05</div>
+        <div class="journey-content">
+          <h4>Ongoing Engagement</h4>
+          <p>Months 3–12. The relationship with the family deepens. More stories are captured. The child starts asking for "their book." The ritual of the monthly kit becomes embedded. Grandparents start to compete to contribute. Emotional state: increasingly proud, increasingly invested.</p>
+          <span class="journey-tag tag-neutral">→ Key metric: contribution rate, not open rate</span>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-dot">06</div>
+        <div class="journey-content">
+          <h4>Long-Term Retention</h4>
+          <p>Year 2 and beyond. The archive becomes too valuable to abandon. Milestone compilations at key ages create new "wow" moments. The child starts to participate actively. A grandparent passes away — the recordings become irreplaceable. Emotional state: deep loyalty, evangelism. Churn risk approaches zero for emotionally invested families.</p>
+          <span class="journey-tag tag-magic">✦ Magic: The archive outlasts the subscription</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="position: sticky; top: 100px;">
+        <div class="card-label">Drop-off Risk Map</div>
+        <h3>Where we lose families</h3>
+        <ul class="arch-points" style="margin-top: 0.5rem;">
+          <li>Onboarding step with more than 5 inputs → exit</li>
+          <li>First kit arrives without personalization feeling real → churn within 60 days</li>
+          <li>Grandparents don't engage → archive stays thin → parent disengages</li>
+          <li>Child enters age 9+ and finds content "babyish" → feels mismatched → parent cancels</li>
+          <li>Competing life event (new baby, job change) → paused → never resumed</li>
+        </ul>
+        <div style="margin-top: 1.5rem;">
+          <div class="card-label">Key Success Metrics</div>
+          <ul class="arch-points" style="margin-top: 0.5rem;">
+            <li>Stories captured per family per month (target: 2+)</li>
+            <li>Grandparent activation rate (target: 60%+ within 90 days)</li>
+            <li>Kit "engagement moment" (did family do the activity together?)</li>
+            <li>12-month retention rate (target: 70%+)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 10: VALUE CREATION -->
+<section id="s10" class="slide reveal">
+  <div class="slide-number">10 — Value Creation</div>
+  <h2 class="slide-title">Who we serve and <em>how</em><br>we serve each of them</h2>
+  <div class="divider"></div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
+    <div class="value-group vg-child">
+      <div class="vg-title">The Child</div>
+      <div class="vg-role">The ultimate beneficiary</div>
+      <ul class="vg-items">
+        <li><strong>Identity formation</strong> — A clear, narrative-backed answer to "who am I?" built over 12 years of curated family story.</li>
+        <li><strong>Emotional grounding</strong> — Stories of family members overcoming adversity become internal templates for resilience. This is measurable.</li>
+        <li><strong>Sense of belonging</strong> — Knowing you are part of a story longer than yourself is one of the most powerful human needs. We deliver it in physical, holdable form.</li>
+        <li><strong>Vocabulary for values</strong> — Abstract family values are concretized through story. "Integrity" becomes grandpa's choice to return the money, not a word on a poster.</li>
+        <li><strong>A permanent archive</strong> — At age 18, they receive an archive of their family's living history. This is the greatest gift a childhood can produce.</li>
+      </ul>
+    </div>
+    <div class="value-group vg-parent">
+      <div class="vg-title">The Parent</div>
+      <div class="vg-role">The decision-maker and primary contributor</div>
+      <ul class="vg-items">
+        <li><strong>Actualized intention</strong> — Parents who want to do this kind of thing but can't sustain it alone are given a system that does the design work. Their intention finally becomes action.</li>
+        <li><strong>Legacy certainty</strong> — The feeling that "I have given my child something no one can take away." This is a deeply emotional need in parents, rarely articulated, always present.</li>
+        <li><strong>Intentional parenting made tangible</strong> — The monthly kit is evidence of intentional parenting. It is a concrete artifact of a value they hold abstractly.</li>
+        <li><strong>A bridge to their own parents</strong> — The process of capturing grandparent stories often heals or deepens relationships that have drifted. Unintended but powerful side effect.</li>
+      </ul>
+    </div>
+    <div class="value-group vg-grand">
+      <div class="vg-title">The Grandparent</div>
+      <div class="vg-role">The underserved contributor</div>
+      <ul class="vg-items">
+        <li><strong>Voice preservation</strong> — The existential fear of being forgotten after death is one of the most universal human anxieties. We directly address it. Their voice, their stories, will be in their grandchild's hands forever.</li>
+        <li><strong>Purpose and relevance</strong> — Grandparents who feel peripheral to a grandchild's life experience significant loneliness. Being a named contributor to a beloved monthly kit makes them central again.</li>
+        <li><strong>Structured contribution</strong> — They want to give wisdom but don't know how to package it. Our prompt system gives them the format without the creative burden.</li>
+        <li><strong>A relationship mechanism</strong> — The kit becomes a conversation starter. Child calls to say "I loved your story about the river." The product generates real relationship moments.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 11: DIFFERENTIATION -->
+<section id="s11" class="slide reveal">
+  <div class="slide-number">11 — Differentiation</div>
+  <h2 class="slide-title">What we <em>actually</em> are,<br>and what we are not</h2>
+  <div class="divider"></div>
+  <div class="slide-body wide">
+    <div>
+      <ul class="insight-list">
+        <li><strong>Not a subscription box</strong>A subscription box delivers curated external products monthly. Its value is the curation of things from the world. Our value is the curation of this family's specific story, made physical. The product is impossible without the family's input. That is a fundamentally different model, with fundamentally different retention economics.</li>
+        <li><strong>Not "just storytelling"</strong>Storytelling products (bedtime story apps, audiobook subscriptions) deliver generic narrative content. The child is a consumer. We make the child the protagonist of real stories. The shift from consumer to subject changes everything about engagement and emotional depth.</li>
+        <li><strong>Not a journaling or memory app</strong>Memory apps (Artifact, StoryWorth) solve capture. They do not solve transformation or delivery. A folder of stored voice memos is not a developmental tool. The transformation into age-appropriate, beautifully produced physical and digital experiences is what converts captured memory into identity infrastructure.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-label">Category Definition</div>
+        <h3>We are Family Identity Infrastructure</h3>
+        <p>The closest category comparisons are not subscription boxes. They are:</p>
+        <ul class="arch-points" style="margin-top: 1rem;">
+          <li><strong>529 college savings plans</strong> — a long-term investment in a child's future, set up at birth, compounding over time</li>
+          <li><strong>Family therapy</strong> — a structured practice that strengthens relational bonds and identity</li>
+          <li><strong>Private tutoring</strong> — a personalized developmental service, not a product</li>
+        </ul>
+        <p style="margin-top: 1rem;">When parents understand what we are, they don't compare us to subscription boxes. They compare us to things they already invest in without question.</p>
+      </div>
+      <div class="big-quote" style="margin-top: 2rem;">"Our competitive moat is not IP. It is the accumulated archive of this specific family's history."</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 12: MOATS -->
+<section id="s12" class="slide reveal">
+  <div class="slide-number">12 — Moats & Defensibility</div>
+  <h2 class="slide-title">Why this gets harder<br>to compete with <em>over time</em></h2>
+  <div class="divider"></div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="hypothesis-item">
+      <div class="hyp-label">Moat 01 — The Family Archive</div>
+      <div class="hyp-text">After 2 years, a family's archive is irreplaceable. It contains grandparent voice recordings that may no longer be possible to recreate. It contains stories organized into a coherent biography. No competitor can offer you what you already have here. The switching cost is not inconvenience — it is loss of something irreplaceable.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Moat 02 — Longitudinal Data</div>
+      <div class="hyp-text">Over time, we accumulate the richest family memory graph in existence — anonymized, consented, and immensely valuable for understanding how family narrative shapes child development. This becomes a research and B2B asset of extraordinary value. No one else will have this data.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Moat 03 — Emotional Switching Cost</div>
+      <div class="hyp-text">The relationship between a family and Rootlines is not transactional after Year 1. It is emotional. The product is woven into milestones, family rituals, and cherished memories. Cancellation feels like a betrayal of the project, not a product decision. This is qualitatively different from any other subscription.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Moat 04 — Operational Complexity as Defense</div>
+      <div class="hyp-text">The combination of behavioral prompt systems, personalized content transformation, physical production, and age-adaptation logic is extraordinarily difficult to replicate at quality. A competitor cannot simply copy the product in 6 months. The operational complexity that makes us hard to build is also what makes us hard to copy.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Moat 05 — Brand Trust</div>
+      <div class="hyp-text">Families are trusting us with their most private memories, voices, and stories. Brand trust in this category is extremely high-stakes and extremely difficult to transfer. A new entrant must start that trust-building from zero while we have years of emotional history. Trust compounds with time.</div>
+    </div>
+    <div class="hypothesis-item">
+      <div class="hyp-label">Moat 06 — Network Effects (Latent)</div>
+      <div class="hyp-text">When a grandparent uses our platform to contribute to one grandchild's kit, they often want to contribute to siblings and cousins too. The family graph expands. Word-of-mouth within extended families creates organic acquisition loops that cost nothing and convert at high rates.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 13: RISKS -->
+<section id="s13" class="slide reveal" id="risks">
+  <div class="slide-number">13 — Risks & Failure Modes</div>
+  <h2 class="slide-title">The brutally honest case<br>against us</h2>
+  <div class="divider"></div>
+  <div class="prose single" style="max-width: 680px; margin-bottom: 2.5rem;">
+    <p>Every person who joins this company should spend 30 minutes with this slide before their first day. We are not building something simple. Every risk below is real. Naming them is not pessimism — it is the prerequisite for designing against them.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 1.2rem;">
+    <div class="risk-item">
+      <h4>The Novelty Fade Problem</h4>
+      <p>The first kit creates a magical moment. Month 4 is a Tuesday. The emotional high of initial engagement decays unless the product creates new value — not just more of the same. Mitigation requires designing for escalating depth, not just recurring content. This is an editorial and product design challenge we must solve before we scale, not after.</p>
+    </div>
+    <div class="risk-item">
+      <h4>The Story Input Attrition Problem</h4>
+      <p>If parents stop responding to prompts after Month 2, the product has nothing to transform. The entire value chain breaks. This is the central operational risk. Most subscription products fail because of engagement decay, not price sensitivity. We must treat prompt response rate as a vital sign, not a secondary metric.</p>
+    </div>
+    <div class="risk-item">
+      <h4>The Grandparent Adoption Problem</h4>
+      <p>Our model assumes grandparents can and will participate. Reality: many are not comfortable with technology, some are geographically isolated, some have complicated relationships with their children. We cannot force this participation. If grandparents don't engage, 40% of our value proposition disappears and the product becomes "nice" rather than "irreplaceable."</p>
+    </div>
+    <div class="risk-item">
+      <h4>The Age Gap Problem</h4>
+      <p>A child who was captivated by our illustrated story books at age 5 may find them embarrassingly "babyish" at age 9. If our age-adaptation fails — if the product feels miscalibrated — we lose the family at a critical developmental stage when they need us most. The transition between developmental stages is our highest churn risk point.</p>
+    </div>
+    <div class="risk-item">
+      <h4>The Operational Complexity Problem</h4>
+      <p>Physical kits are expensive and complex to produce. Personalization at scale is operationally brutal. A monthly physical product that contains unique content for each family is extraordinarily hard to manufacture profitably. Our unit economics must work from Day 1, not at some hypothetical future scale. We should assume this is harder and more expensive than projected.</p>
+    </div>
+    <div class="risk-item">
+      <h4>The Privacy Anxiety Problem</h4>
+      <p>We are asking families to trust us with their most sensitive content — family stories, grandparent voices, children's images. A single data breach or a perception of misuse would be existential. Privacy must be an architectural value, not a feature. And we must communicate it before anyone asks.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 14: MVP -->
+<section id="s14" class="slide reveal" id="strategy">
+  <div class="slide-number">14 — MVP Strategy</div>
+  <h2 class="slide-title">The smallest version<br>that proves the <em>real</em> idea</h2>
+  <div class="divider"></div>
+  <div class="slide-body">
+    <div>
+      <div class="card-label" style="margin-bottom: 1rem;">What the MVP Must Prove</div>
+      <ul class="insight-list">
+        <li><strong>Core Question 01</strong>Will parents complete enough story input — consistently — for us to produce meaningful content? Without this behavior, nothing else matters.</li>
+        <li><strong>Core Question 02</strong>Does the first physical kit create a "wow" moment strong enough to generate word-of-mouth and convert a skeptic into an evangelist?</li>
+        <li><strong>Core Question 03</strong>Will families pay the real price — not a discounted beta price — for this product after experiencing it?</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-label">What the MVP Looks Like</div>
+        <h3>Concierge + One Kit</h3>
+        <p>20 families. One age cohort (3–5 years). Manual story collection via WhatsApp voice notes. Beautifully produced illustrated storybook, hand-crafted with real family photos. One activity card. Delivered physically.</p>
+        <p style="margin-top:1rem;">No custom software. No automation. Measure: did they cry? Did they share it? Did they ask when the next one arrives?</p>
+      </div>
+      <div style="margin-top: 1.5rem;">
+        <div class="card-label" style="margin-bottom: 1rem;">What NOT to Build Yet</div>
+        <ul class="arch-points">
+          <li>A full mobile app</li>
+          <li>Automated personalization engine</li>
+          <li>More than one age cohort</li>
+          <li>E-commerce storefront</li>
+          <li>Grandparent portal</li>
+          <li>Digital companion experience</li>
+          <li>AI content generation at scale</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 15: VALIDATION -->
+<section id="s15" class="slide reveal">
+  <div class="slide-number">15 — Validation Plan</div>
+  <h2 class="slide-title">How we test before<br>we commit to build</h2>
+  <div class="divider"></div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
+    <div class="card">
+      <div class="card-label">Phase 1 — Demand Signal (Weeks 1–4)</div>
+      <h3>Landing Page Test</h3>
+      <p>A beautifully designed landing page explaining the concept — no product yet. Drive traffic via Instagram and parenting communities. Measure: email capture rate, pre-order intent, qualitative responses to the copy. If fewer than 15% of visitors leave an email, revisit the positioning.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Phase 2 — Willingness to Pay (Weeks 4–8)</div>
+      <h3>Pre-Order Validation</h3>
+      <p>Offer a founding family cohort at real pricing ($49/month). No refunds promised. No product yet. If 50 families pay to be on a waitlist, the demand thesis holds at price. This is the most honest signal available — not survey responses, not email sign-ups: credit cards.</p>
+    </div>
+    <div class="card">
+      <div class="card-label">Phase 3 — Product Validation (Months 2–4)</div>
+      <h3>Concierge Delivery</h3>
+      <p>Serve the 20 most engaged waitlist families by hand. Collect stories manually. Produce kits manually. Deliver. Then sit with them and watch their reaction. Measure retention at Month 2 and Month 3. If 70%+ are still engaged and paying, build the automation layer. If not, understand why before building anything.</p>
+    </div>
+  </div>
+  <div class="big-quote" style="max-width: 700px; margin-top: 3rem;">"The goal of validation is not to confirm the idea. It is to find out what's actually true before we spend a dollar building at scale."</div>
+</section>
+
+<!-- SLIDE 16: BUSINESS MODEL -->
+<section id="s16" class="slide reveal">
+  <div class="slide-number">16 — Business Model Thinking</div>
+  <h2 class="slide-title">How we make money<br>and why it compounds</h2>
+  <div class="divider"></div>
+  <div class="slide-body wide">
+    <div>
+      <table class="bm-table">
+        <thead>
+          <tr>
+            <th>Revenue Stream</th>
+            <th>Logic</th>
+            <th>Timing</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Core Subscription</strong><br>$39–59/month</td>
+            <td>Monthly physical kit + digital archive access. The recurring model works because the archive grows in value with each month — unlike entertainment subscriptions, which are fungible.</td>
+            <td>Day 1</td>
+          </tr>
+          <tr>
+            <td><strong>Gifting SKUs</strong><br>$150–250 one-time</td>
+            <td>Baby shower gift, birthday gift, grandparent gift. High price point justified by emotional resonance. Gifting drives acquisition at zero CAC — the recipient becomes a customer.</td>
+            <td>Month 6</td>
+          </tr>
+          <tr>
+            <td><strong>Milestone Books</strong><br>$89–149 per milestone</td>
+            <td>Compiled archive at ages 5, 8, 12. Premium hardcover production. These are heirloom-grade objects and priced accordingly. Very high margins. Very high emotional value.</td>
+            <td>Year 2</td>
+          </tr>
+          <tr>
+            <td><strong>Legacy Archive</strong><br>$199–299 one-time</td>
+            <td>On a grandparent's 70th birthday, their children commission a complete archive of their life stories, designed as a gift to the whole family. High intent, high emotion, very low price sensitivity.</td>
+            <td>Year 3</td>
+          </tr>
+          <tr>
+            <td><strong>B2B (Schools/Orgs)</strong><br>Custom</td>
+            <td>Schools, cultural organizations, and family therapists license the curriculum framework. High margin, low operational complexity, validation of impact claims.</td>
+            <td>Year 4+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-label">Pricing Psychology</div>
+        <h3>Why $49/month works</h3>
+        <p>Parents who invest in developmental experiences (music lessons, tutoring, sports) spend $100–400/month without hesitation. The reframe from "subscription box" to "identity infrastructure" shifts the mental accounting category entirely. $49 is not compared to Netflix. It is compared to a piano lesson.</p>
+      </div>
+      <div style="margin-top: 1.5rem;" class="card">
+        <div class="card-label">Unit Economics Target</div>
+        <h3>What we need to be true</h3>
+        <ul class="arch-points" style="margin-top: 0.5rem;">
+          <li>CAC below $120 (gifting channel achieves this)</li>
+          <li>LTV above $1,800 (36 months × $50)</li>
+          <li>LTV:CAC above 15:1 at maturity</li>
+          <li>Gross margin above 55% (requires operational efficiency in physical production)</li>
+          <li>Churn below 3% monthly after Month 6</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 17: EXPANSION -->
+<section id="s17" class="slide reveal">
+  <div class="slide-number">17 — Long-Term Expansion</div>
+  <h2 class="slide-title">Where this goes<br>if we build it <em>right</em></h2>
+  <div class="divider"></div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+    <div class="arch-layer l1">
+      <div class="arch-sub">Horizon 2 — Years 3–5</div>
+      <h3>The Family Graph Platform</h3>
+      <ul class="arch-points">
+        <li>A private, family-controlled digital platform where the full archive lives — searchable, shareable within the family, updatable by any member</li>
+        <li>Grandparent memorial pages — when a grandparent passes, their archive becomes a permanent tribute and resource for all grandchildren</li>
+        <li>Extended family onboarding — aunts, uncles, family friends contribute to one shared family narrative</li>
+      </ul>
+    </div>
+    <div class="arch-layer l2">
+      <div class="arch-sub">Horizon 2 — Years 3–5</div>
+      <h3>Schools & Identity Curriculum</h3>
+      <ul class="arch-points">
+        <li>A licensed curriculum for elementary schools built on our child development framework — "Family Story" as a structured subject with our kits as the material</li>
+        <li>Partnership with school counselors and child psychologists as clinical validation and distribution channel</li>
+        <li>Cultural organizations (diaspora communities, religious groups) license our framework for community-specific family storytelling programs</li>
+      </ul>
+    </div>
+    <div class="arch-layer l3">
+      <div class="arch-sub">Horizon 3 — Years 5–10</div>
+      <h3>AI Storytelling Companions</h3>
+      <ul class="arch-points">
+        <li>An AI companion trained on a family's specific archive — allowing children to "talk to" their grandmother's stories, ask questions, explore the archive conversationally</li>
+        <li>Critical caveat: this must be approached with extreme ethical care. A simulated grandparent voice is not a grandparent. The line between tool and replacement must be explicitly drawn and held.</li>
+        <li>Voice preservation technology — archival-quality audio of grandparents, processed and stored for permanent access</li>
+      </ul>
+    </div>
+    <div class="arch-layer" style="border-left: 4px solid var(--ink); background: var(--warm-white);">
+      <div class="arch-sub">Horizon 3 — Years 7–15</div>
+      <h3>Cultural Archive Infrastructure</h3>
+      <ul class="arch-points">
+        <li>Aggregate (anonymized, consented) family stories by cultural heritage, creating the most detailed living archive of diaspora experience in the world</li>
+        <li>Partnership with museums, universities, and historical societies for research access</li>
+        <li>A public-facing cultural memory project — "The Family History of [City/Country/Culture]" — built from our archive with family consent</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 18: TEAM -->
+<section id="s18" class="slide reveal">
+  <div class="slide-number">18 — Team Principles</div>
+  <h2 class="slide-title">How we think, decide,<br>and hold each other <em>accountable</em></h2>
+  <div class="divider"></div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem;">
+    <div class="principle">
+      <div class="principle-versus">
+        <span class="p-do">Depth Over Speed</span>
+      </div>
+      <p>We are not building a growth-hack machine. We are building something that serves families for 12 years. Speed that compromises quality is the wrong trade-off in this category. A mediocre first kit cannot be undone. Move thoughtfully, launch when ready, and resist the pressure to ship fast at the cost of the experience.</p>
+    </div>
+    <div class="principle">
+      <div class="principle-versus">
+        <span class="p-do">Emotional Responsibility</span>
+      </div>
+      <p>We handle irreplaceable material — family stories, grandparent voices, children's memories. This carries an ethical weight that must be felt in every product decision. If a feature could compromise the integrity or privacy of a family's archive, it doesn't ship. The emotional trust of our families is not a resource to be optimized. It is a responsibility to be honored.</p>
+    </div>
+    <div class="principle">
+      <div class="principle-versus">
+        <span class="p-do">Long-Term Orientation</span>
+      </div>
+      <p>Our business model only works if families stay for years. Every short-term optimization that compromises long-term trust is a loss. We optimize for 5-year relationships, not 5-week retention. This means we will make decisions that sacrifice near-term revenue for long-term loyalty — and we must be collectively prepared to defend those decisions.</p>
+    </div>
+  </div>
+  <div style="margin-top: 2.5rem; max-width: 700px;">
+    <div class="card">
+      <div class="card-label">The Hiring Test</div>
+      <h3>Who belongs on this team</h3>
+      <p>Before hiring anyone, ask: does this person understand that we are building something for families, not for metrics? Do they have the emotional intelligence to handle family stories with care? Do they have the patience to build something that compounds over years rather than months? Someone brilliant who optimizes for viral loops is the wrong hire for this company — regardless of their portfolio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLIDE 19: OPEN QUESTIONS -->
+<section id="s19" class="slide reveal">
+  <div class="slide-number">19 — Open Questions</div>
+  <h2 class="slide-title">The critical unknowns<br>we must <em>honestly</em> name</h2>
+  <div class="divider"></div>
+  <div class="prose single" style="max-width: 680px; margin-bottom: 2.5rem;">
+    <p>These are not questions with obvious answers. They are not questions we can Google. They are the fundamental uncertainties our company must navigate through experience, experiment, and honest reflection. We revisit this slide quarterly.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 1.2rem; max-width: 800px;">
+    <div class="open-q">
+      <div class="q-num">1</div>
+      <div class="q-content">
+        <h4>What will parents actually pay — and keep paying — for?</h4>
+        <p>We have hypotheses. We do not have data. The price point, the billing cadence, and the pricing psychology must all be tested against real behavior — not stated preference. Stated willingness to pay is almost always higher than actual behavior at checkout.</p>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="q-num">2</div>
+      <div class="q-content">
+        <h4>What level of personalization is "enough" to create the magic moment?</h4>
+        <p>Does a child's name in a story create sufficient magic? Or does it need to be their grandmother's actual voice? Their real family photo on the cover? The minimum bar for "this is about us" is unknown and critically important to unit economics.</p>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="q-num">3</div>
+      <div class="q-content">
+        <h4>How do we sustain engagement for 12 years without the product feeling stale?</h4>
+        <p>No subscription product has achieved this at meaningful scale. What is the content cadence, the depth escalation, and the milestone architecture that keeps a family engaged through an entire childhood? We do not yet know. This is the central product design challenge of the company.</p>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="q-num">4</div>
+      <div class="q-content">
+        <h4>Can we make grandparent participation reliable at scale?</h4>
+        <p>Our value proposition assumes grandparent engagement. If the activation rate is below 40%, the product is less differentiated and less emotionally powerful. We don't yet know the right design to achieve this across the full range of family structures, tech-comfort levels, and geographic contexts.</p>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="q-num">5</div>
+      <div class="q-content">
+        <h4>What happens at the edge cases — death, divorce, estrangement?</h4>
+        <p>Real families are complicated. What does our product look like for a child of divorce, where "family story" involves painful narrative? What happens when a grandparent dies mid-subscription and their voice recordings become the most precious thing we hold? We need policy, product design, and emotional protocol for these moments — before they happen to a customer.</p>
+      </div>
+    </div>
+    <div class="open-q">
+      <div class="q-num">6</div>
+      <div class="q-content">
+        <h4>How much of our value can AI deliver — and where does AI destroy it?</h4>
+        <p>AI can help us scale personalization, adapt content by age, and extract stories from voice memos. But AI-generated family stories feel fundamentally different from human-crafted ones. Where is the line? We must develop a principled answer to this before AI tools become so capable that the temptation to over-automate becomes irresistible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER / CLOSING -->
+<footer>
+  <div class="footer-logo">Rootlines</div>
+  <p>This document is a living artifact. It should be read by every person who joins this company, revisited quarterly, and updated honestly as our understanding evolves. It is not a pitch. It is a commitment.</p>
+  <p class="footer-mono">Internal Founders' Document — Version 1.0 — Confidential</p>
+</footer>
+
+<script>
+  // Intersection observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.boxShadow = '0 1px 20px rgba(26,21,16,0.1)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
